@@ -12,6 +12,11 @@
 [![SSE](https://img.shields.io/badge/SSE-Streaming-FF6B6B?style=for-the-badge)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](./LICENSE)
 
+[![GitHub Stars](https://img.shields.io/github/stars/rrg1225/nextgen-ai-starter?style=for-the-badge&logo=github)](https://github.com/rrg1225/nextgen-ai-starter/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/rrg1225/nextgen-ai-starter?style=for-the-badge&logo=github)](https://github.com/rrg1225/nextgen-ai-starter/network/members)
+[![GitHub License](https://img.shields.io/github/license/rrg1225/nextgen-ai-starter?style=for-the-badge&logo=github)](https://github.com/rrg1225/nextgen-ai-starter/blob/main/LICENSE)
+[![GitHub Issues](https://img.shields.io/github/issues/rrg1225/nextgen-ai-starter?style=for-the-badge&logo=github)](https://github.com/rrg1225/nextgen-ai-starter/issues)
+
 *Spring Boot 3 多模块后端 × Vue 3 极简前端 × 真·流式打字机*
 
 [⚡ 快速开始](#-快速开始-quick-start) · [✨ 核心特性](#-核心特性-features) · [🗺️ 发展路线](#️-发展路线-roadmap--todo) · [📄 协议](#-开源协议)
@@ -77,6 +82,15 @@ NextGen-AI-Starter/
 ---
 
 ## 🚀 快速开始 (Quick Start)
+
+### 0️⃣ 拉取代码
+
+```bash
+git clone https://github.com/rrg1225/nextgen-ai-starter.git
+cd nextgen-ai-starter
+```
+
+---
 
 ### 环境准备
 
@@ -197,8 +211,10 @@ npm install && npm run dev
 
 **让更多开发者，10 分钟拥有自己的 AI 应用。**
 
+👉 **[github.com/rrg1225/nextgen-ai-starter](https://github.com/rrg1225/nextgen-ai-starter)** — 顺手点个 Star，是对 v1.0 最好的鼓励。
+
 <br />
 
-Made with ❤️ & ☕ by **NextGen-AI-Starter**
+Made with ❤️ & ☕ by **[NextGen-AI-Starter](https://github.com/rrg1225/nextgen-ai-starter)**
 
 </div>
