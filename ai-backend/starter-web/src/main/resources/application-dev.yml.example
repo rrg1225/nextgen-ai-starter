@@ -1,0 +1,12 @@
+# 复制为 application-dev.yml 并填入真实密钥（该文件应被 .gitignore 忽略）
+ai:
+  api-key: sk-your-api-key-here
+
+  # 阿里云百炼 OpenAI 兼容模式
+  base-url: https://dashscope.aliyuncs.com/compatible-mode
+  model: qwen-plus
+  chat-path: /v1/chat/completions
+
+  # OpenClaw 自托管网关示例：
+  # base-url: http://YOUR_SERVER_IP:YOUR_PORT
+  # model: your-openclaw-model-name

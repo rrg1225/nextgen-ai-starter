@@ -1,0 +1,15 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: nextgen-ai-starter
+  profiles:
+    active: dev
+
+# 大模型配置（敏感项请写在 application-dev.yml，勿提交仓库）
+ai:
+  base-url: https://api.openai.com
+  model: gpt-4o-mini
+  chat-path: /v1/chat/completions
+  timeout-seconds: 120
