@@ -151,6 +151,10 @@ async function handleSend(): Promise<void> {
 
   errorMessage.value = ''
   inputText.value = ''
+  const contextMessages = messages.value
+    .filter((message) => !message.streaming && message.content.trim())
+    .slice(-8)
+    .map((message) => ({ role: message.role, content: message.content }))
 
   messages.value.push({
     id: createId(),
@@ -174,6 +178,7 @@ async function handleSend(): Promise<void> {
       {
         prompt,
         conversationId: ensureConversationId(),
+        messages: contextMessages,
       },
       {
         onChunk: (text) => {

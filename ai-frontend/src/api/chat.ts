@@ -12,6 +12,11 @@ export interface ChatStreamPayload {
   prompt: string
   /** 可选：会话 ID，便于后端落库 */
   conversationId?: string
+  /** 可选：已确认的上下文消息，用于多轮对话 */
+  messages?: Array<{
+    role: 'system' | 'user' | 'assistant'
+    content: string
+  }>
 }
 
 export interface StreamChatHandlers {

@@ -18,6 +18,7 @@ NextGen AI Starter 是一个面向开发者的 AI 对话应用脚手架：后端
 - **真流式输出**：后端 WebFlux 消费模型 SSE，前端 Fetch ReadableStream 逐块解析。
 - **清晰多模块**：`starter-common`、`starter-core`、`starter-web` 分离通用模型、核心服务与 Web API。
 - **前端完整体验**：支持 Enter 发送、Shift+Enter 换行、停止生成、清空对话、错误提示和自动滚动。
+- **多轮上下文**：前端会携带最近 8 条已完成消息，让模型回答能承接上一轮对话。
 - **安全配置边界**：真实密钥只放 `.env` 或 `application-dev.yml`，并被 `.gitignore` 排除。
 
 ### 项目结构
@@ -86,6 +87,7 @@ NextGen AI Starter is a developer-friendly AI chat starter. The backend uses a S
 - **Real streaming** with Spring WebFlux on the backend and Fetch ReadableStream parsing on the frontend.
 - **Clean module boundaries** across `starter-common`, `starter-core`, and `starter-web`.
 - **Polished chat UI** with Enter send, Shift+Enter newline, stop generation, clear conversation, error states, and auto-scroll.
+- **Multi-turn context**: the frontend sends the latest 8 completed messages so responses can follow the conversation.
 - **Secret-safe setup** with local-only `.env` / `application-dev.yml` files excluded from Git.
 
 ### Project Structure
