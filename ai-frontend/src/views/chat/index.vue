@@ -50,6 +50,10 @@
           <span v-else>发送</span>
         </button>
       </form>
+      <div class="chat-actions">
+        <button type="button" :disabled="!isStreaming" @click="cancelStream">停止生成</button>
+        <button type="button" :disabled="messages.length === 0 || isStreaming" @click="clearConversation">清空对话</button>
+      </div>
       <p v-if="errorMessage" class="chat-error" role="alert">{{ errorMessage }}</p>
     </footer>
   </div>
@@ -121,6 +125,24 @@ function onKeydown(event: KeyboardEvent): void {
     event.preventDefault()
     handleSend()
   }
+}
+
+function cancelStream(): void {
+  abortController.value?.abort()
+  isStreaming.value = false
+  const last = messages.value[messages.value.length - 1]
+  if (last?.role === 'assistant') {
+    last.streaming = false
+    if (!last.content) last.content = '已停止生成。'
+  }
+}
+
+function clearConversation(): void {
+  messages.value = []
+  errorMessage.value = ''
+  const id = crypto.randomUUID()
+  conversationId.value = id
+  sessionStorage.setItem(STORAGE_KEY, id)
 }
 
 async function handleSend(): Promise<void> {
@@ -330,6 +352,26 @@ async function handleSend(): Promise<void> {
   border: 1px solid #d9d9e3;
   border-radius: 16px;
   box-shadow: 0 2px 12px rgb(0 0 0 / 6%);
+}
+
+.chat-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.chat-actions button {
+  border: 1px solid #d9d9e3;
+  border-radius: 999px;
+  background: #fff;
+  color: #4b5563;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+}
+
+.chat-actions button:disabled {
+  opacity: 0.45;
 }
 
 .chat-textarea {
