@@ -6,6 +6,9 @@
  */
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? ''
+const MAX_PROMPT_CHARS = 8000
+const MAX_CONTEXT_MESSAGES = 12
+const ALLOWED_ROLES = new Set(['system', 'user', 'assistant'])
 
 export interface ChatStreamPayload {
   /** 本次用户输入 */
@@ -49,6 +52,7 @@ export async function streamChat(
   signal?: AbortSignal,
 ): Promise<void> {
   const { onChunk, onDone, onError } = handlers
+  const normalizedPayload = normalizePayload(payload)
 
   let response: Response
   try {
@@ -58,7 +62,7 @@ export async function streamChat(
         'Content-Type': 'application/json',
         Accept: 'text/event-stream',
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(normalizedPayload),
       signal,
     })
   } catch (err) {
@@ -105,6 +109,28 @@ export async function streamChat(
     throw error
   } finally {
     reader.releaseLock()
+  }
+}
+
+function normalizePayload(payload: ChatStreamPayload): ChatStreamPayload {
+  const prompt = payload.prompt.trim()
+  if (!prompt) {
+    throw new Error('Prompt cannot be empty')
+  }
+  if (prompt.length > MAX_PROMPT_CHARS) {
+    throw new Error(`Prompt is too long. Maximum ${MAX_PROMPT_CHARS} characters are allowed.`)
+  }
+
+  return {
+    prompt,
+    conversationId: payload.conversationId,
+    messages: (payload.messages ?? [])
+      .filter((message) => ALLOWED_ROLES.has(message.role) && message.content.trim())
+      .slice(-MAX_CONTEXT_MESSAGES)
+      .map((message) => ({
+        role: message.role,
+        content: message.content.slice(0, MAX_PROMPT_CHARS),
+      })),
   }
 }
 
