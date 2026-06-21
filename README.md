@@ -4,6 +4,8 @@
 
 A Spring Boot 3 + Vue 3 starter for OpenAI-compatible streaming chat. It is designed to be cloned, configured, and running in minutes while still showing clean backend modularization, SSE streaming, and a production-minded frontend.
 
+> Resume and interview brief: [PORTFOLIO.md](PORTFOLIO.md)
+
 ---
 
 ## 简体中文
