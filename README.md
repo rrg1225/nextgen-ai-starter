@@ -2,7 +2,7 @@
 
 [简体中文](#简体中文) | [English](#english)
 
-A Spring Boot 3 + Vue 3 starter for OpenAI-compatible streaming chat. It is designed to be cloned, configured, and running in minutes while still showing clean backend modularization, SSE streaming, and a production-minded frontend.
+A Spring Boot 3 + Vue 3 starter for OpenAI-compatible streaming chat. It demonstrates backend modularization, SSE streaming, request validation, Vue chat UX, and CI verification.
 
 > Resume and interview brief: [PORTFOLIO.md](PORTFOLIO.md)
 > Enterprise architecture: [docs/ENTERPRISE_ARCHITECTURE.md](docs/ENTERPRISE_ARCHITECTURE.md)
@@ -11,31 +11,14 @@ A Spring Boot 3 + Vue 3 starter for OpenAI-compatible streaming chat. It is desi
 
 ## 简体中文
 
-### 项目定位
+### 项目亮点
 
-NextGen AI Starter 是一个面向开发者的 AI 对话应用脚手架。后端使用 Spring Boot 3 多模块架构，前端使用 Vue 3 + TypeScript + Vite，并通过 SSE 实现真实流式打字机体验。
-
-### 核心亮点
-
-- **OpenAI 兼容协议**：支持 OpenAI 官方、阿里云百炼 DashScope compatible-mode、自建兼容网关。
-- **真实流式输出**：后端 WebFlux 消费模型 SSE，前端 Fetch ReadableStream 逐块解析。
-- **清晰多模块结构**：`starter-common`、`starter-core`、`starter-web` 分离通用模型、核心服务与 Web API。
-- **完整前端体验**：支持 Enter 发送、Shift+Enter 换行、停止生成、清空对话、错误提示和自动滚动。
-- **多轮上下文**：前端携带最近 8 条已完成消息，让模型回答能承接上下文。
-- **密钥隔离**：真实密钥只放 `.env` 或 `application-dev.yml`，并被 `.gitignore` 排除。
-
-### 项目结构
-
-```text
-nextgen-ai-starter/
-|-- ai-backend/
-|   |-- starter-common/   # shared model contracts
-|   |-- starter-core/     # provider config and streaming chat service
-|   `-- starter-web/      # Spring Boot app and SSE controller
-|-- ai-frontend/          # Vue 3 + Vite chat UI
-|-- deploy/init.sql       # optional database bootstrap script
-`-- docs/                 # screenshots and docs
-```
+- **Spring Boot 多模块架构**：`starter-common`、`starter-core`、`starter-web` 分离模型、服务和 Web API。
+- **OpenAI-compatible 协议**：支持 OpenAI、DashScope compatible mode 和自建兼容网关。
+- **真实流式输出**：后端通过 WebFlux 消费 SSE，前端通过 Fetch ReadableStream 实现打字机体验。
+- **请求边界清晰**：`ChatRequestValidator` 集中校验空请求、超长 prompt 和过多上下文消息。
+- **Vue 3 聊天体验**：支持 Enter 发送、Shift+Enter 换行、停止生成、清空会话和自动滚动。
+- **自动化验证**：前端构建和后端 JUnit 测试都进入 GitHub Actions。
 
 ### 快速开始
 
@@ -44,7 +27,6 @@ nextgen-ai-starter/
 ```bash
 cd ai-backend
 cp starter-web/src/main/resources/application-dev.yml.example starter-web/src/main/resources/application-dev.yml
-# 编辑 application-dev.yml 或设置 AI_API_KEY
 mvn spring-boot:run -pl starter-web
 ```
 
@@ -58,6 +40,13 @@ npm run dev
 
 打开 `http://localhost:5173`，后端默认运行在 `http://localhost:8080`。
 
+### 常用命令
+
+```bash
+cd ai-backend && mvn test
+cd ai-frontend && npm run build
+```
+
 ### 配置示例
 
 ```yaml
@@ -68,55 +57,19 @@ ai:
   chat-path: /v1/chat/completions
 ```
 
-### 适合展示的能力
-
-- Spring Boot 自动配置与多模块工程拆分
-- WebFlux + SSE 流式响应
-- OpenAI-compatible provider adapter
-- Vue 3 组合式 API 与流式 UI 状态管理
-- 密钥隔离与本地开发配置规范
-
 ---
 
 ## English
 
-### What It Is
-
-NextGen AI Starter is a developer-friendly AI chat starter. The backend uses a Spring Boot 3 multi-module architecture, while the frontend uses Vue 3, TypeScript, and Vite. It streams model output through SSE for a real typewriter-style chat experience.
-
 ### Highlights
 
-- **OpenAI-compatible protocol** for OpenAI, DashScope compatible mode, and self-hosted compatible gateways.
-- **Real streaming** with Spring WebFlux on the backend and Fetch ReadableStream parsing on the frontend.
-- **Clean module boundaries** across `starter-common`, `starter-core`, and `starter-web`.
-- **Polished chat UI** with Enter send, Shift+Enter newline, stop generation, clear conversation, error states, and auto-scroll.
-- **Multi-turn context**: the frontend sends the latest 8 completed messages so responses can follow the conversation.
-- **Secret-safe setup** with local-only `.env` / `application-dev.yml` files excluded from Git.
+- **Spring Boot multi-module backend** with common, core, and web boundaries.
+- **OpenAI-compatible protocol** for OpenAI, DashScope compatible mode, and compatible gateways.
+- **Real streaming UX** with WebFlux SSE and frontend ReadableStream parsing.
+- **Central request validation** for empty requests, long prompts, and context limits.
+- **Vue 3 chat UI** with send shortcuts, cancellation, clear conversation, errors, and auto-scroll.
+- **CI verification** for frontend build and backend JUnit tests.
 
-### Quick Start
+### Repository Topics
 
-Backend:
-
-```bash
-cd ai-backend
-cp starter-web/src/main/resources/application-dev.yml.example starter-web/src/main/resources/application-dev.yml
-mvn spring-boot:run -pl starter-web
-```
-
-Frontend:
-
-```bash
-cd ai-frontend
-npm install
-npm run dev
-```
-
-Open `http://localhost:5173`. The backend defaults to `http://localhost:8080`.
-
-### Portfolio Value
-
-This repository demonstrates streaming AI integration, backend modularization, provider abstraction, frontend stream handling, and secret-safe local configuration.
-
-## Repository Topics
-
-`spring-boot`, `vue`, `sse`, `openai-compatible`, `dashscope`, `ai-chat`, `fullstack`
+`spring-boot`, `vue`, `typescript`, `sse`, `openai-compatible`, `ai-chat`
