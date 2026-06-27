@@ -72,8 +72,21 @@ ai:
 
 ```bash
 cd ai-backend && mvn -B -DskipTests package
-cd ai-frontend && npm run build
+cd ai-frontend && npm test && npm run build
 ```
+
+## Production Readiness
+
+- Provider keys stay outside Git through environment variables or ignored dev config.
+- Frontend type checks run independently from the production bundle.
+- Backend modules keep contracts, provider adapters, and web endpoints separated.
+- CI verifies both the Maven package and Vue TypeScript build.
+
+## Roadmap
+
+- Add provider health checks and request-level correlation IDs.
+- Add persistence for conversation sessions and audit metadata.
+- Add backend contract tests around streaming error states.
 
 ## Repository Structure
 

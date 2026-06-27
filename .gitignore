@@ -1,6 +1,4 @@
-# ==========================================
-# 🚨 敏感配置文件 (极其重要，绝对不能上库)
-# ==========================================
+# Sensitive local configuration
 application-dev.yml
 .env
 .env.local
@@ -8,9 +6,7 @@ application-dev.yml
 *.pem
 *.key
 
-# ==========================================
-# 后端 (Java / Spring Boot / Maven)
-# ==========================================
+# Java / Spring Boot / Maven
 target/
 pom.xml.tag
 pom.xml.releaseBackup
@@ -26,22 +22,19 @@ buildNumber.properties
 *.ear
 *.class
 
-# ==========================================
-# 前端 (Vue 3 / Vite / Node.js)
-# ==========================================
+# Vue / Vite / Node.js
 node_modules/
 dist/
 dist-ssr/
 *.local
 /ai-frontend/dist/
+*.tsbuildinfo
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# ==========================================
-# IDE 及操作系统生成文件
-# ==========================================
+# IDE and operating-system files
 .idea/
 *.iml
 *.iws

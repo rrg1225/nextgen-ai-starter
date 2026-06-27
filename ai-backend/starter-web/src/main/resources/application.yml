@@ -7,7 +7,8 @@ spring:
   profiles:
     active: dev
 
-# 大模型配置（敏感项请写在 application-dev.yml，勿提交仓库）
+# Model provider defaults. Put real secrets in environment variables or
+# application-dev.yml, which is intentionally ignored by Git.
 ai:
   base-url: https://api.openai.com
   model: gpt-4o-mini
