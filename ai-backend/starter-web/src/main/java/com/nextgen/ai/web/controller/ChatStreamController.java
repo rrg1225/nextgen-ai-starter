@@ -13,9 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Flux;
 
 /**
- * 将 starter-core 的文本增量流封装为 SSE 推送给前端。
- * <p>
- * 前端 {@code streamChat} 约定：每条 SSE 的 data 为纯文本片段。
+ * Streams provider output to the browser as plain-text SSE data chunks.
  */
 @CrossOrigin(
         origins = {
