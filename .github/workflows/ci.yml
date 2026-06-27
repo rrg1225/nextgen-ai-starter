@@ -22,6 +22,8 @@ jobs:
           cache-dependency-path: ai-frontend/package-lock.json
       - run: node scripts/project-health.js
         working-directory: .
+      - run: node scripts/ops-check.js
+        working-directory: .
       - run: npm ci
       - run: npm test
       - run: npm run build
