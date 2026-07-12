@@ -17,6 +17,7 @@ NextGen AI Starter is a Spring Boot 3 + Vue 3 starter for OpenAI-compatible stre
 - OpenAI-compatible chat completions protocol.
 - WebFlux SSE streaming from model provider to frontend.
 - Vue 3 + TypeScript chat UI with cancellation, context, and auto-scroll.
+- Exportable Markdown transcripts for debugging, demos, and prompt review.
 - Central request validation for empty requests, long prompts, and context limits.
 - Secret-safe local configuration through `.env` or `application-dev.yml`.
 - CI for frontend build and backend package compilation.
@@ -74,6 +75,10 @@ ai:
 cd ai-backend && mvn -B -DskipTests package
 cd ai-frontend && npm test && npm run build
 ```
+
+## Practical Workflow
+
+Use the chat UI to test a provider, stop long generations, preserve session context, and export a Markdown transcript for issue reports or prompt review. The frontend enforces the same 8,000-character prompt limit as the backend validator before opening the SSE stream.
 
 ## Production Readiness
 

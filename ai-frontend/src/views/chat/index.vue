@@ -2,13 +2,13 @@
   <div class="chat-page">
     <header class="chat-header">
       <h1 class="chat-title">NextGen AI</h1>
-      <p class="chat-subtitle">开箱即用的对话体验</p>
+      <p class="chat-subtitle">Streaming chat starter with session context and exportable transcripts.</p>
     </header>
 
     <main ref="messageListRef" class="chat-messages" role="log" aria-live="polite">
       <div v-if="messages.length === 0" class="chat-empty">
-        <p class="chat-empty-title">开始一段新对话</p>
-        <p class="chat-empty-hint">在下方输入问题，按 Enter 发送</p>
+        <p class="chat-empty-title">Start a new conversation</p>
+        <p class="chat-empty-hint">Ask a question, draft a prompt, or test your provider connection.</p>
       </div>
 
       <div
@@ -34,7 +34,7 @@
         <textarea
           v-model="inputText"
           class="chat-textarea"
-          placeholder="输入消息，Enter 发送，Shift + Enter 换行"
+          placeholder="Type a message. Enter sends, Shift+Enter adds a new line."
           rows="1"
           :disabled="isStreaming"
           @keydown="onKeydown"
@@ -47,12 +47,14 @@
           :aria-busy="isStreaming"
         >
           <span v-if="isStreaming" class="send-loading" />
-          <span v-else>发送</span>
+          <span v-else>Send</span>
         </button>
       </form>
       <div class="chat-actions">
-        <button type="button" :disabled="!isStreaming" @click="cancelStream">停止生成</button>
-        <button type="button" :disabled="messages.length === 0 || isStreaming" @click="clearConversation">清空对话</button>
+        <span class="chat-meter">{{ inputText.length }}/{{ MAX_PROMPT_CHARS }}</span>
+        <button type="button" :disabled="!isStreaming" @click="cancelStream">Stop</button>
+        <button type="button" :disabled="messages.length === 0 || isStreaming" @click="exportTranscript">Export MD</button>
+        <button type="button" :disabled="messages.length === 0 || isStreaming" @click="clearConversation">Clear</button>
       </div>
       <p v-if="errorMessage" class="chat-error" role="alert">{{ errorMessage }}</p>
     </footer>
@@ -73,6 +75,7 @@ interface ChatMessage {
 }
 
 const STORAGE_KEY = 'nextgen_conversation_id'
+const MAX_PROMPT_CHARS = 8000
 
 const messages = ref<ChatMessage[]>([])
 const inputText = ref('')
@@ -82,7 +85,10 @@ const messageListRef = ref<HTMLElement | null>(null)
 const conversationId = ref('')
 const abortController = ref<AbortController | null>(null)
 
-const canSend = computed(() => inputText.value.trim().length > 0)
+const canSend = computed(() => {
+  const trimmed = inputText.value.trim()
+  return trimmed.length > 0 && trimmed.length <= MAX_PROMPT_CHARS
+})
 
 function createId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`
@@ -133,7 +139,7 @@ function cancelStream(): void {
   const last = messages.value[messages.value.length - 1]
   if (last?.role === 'assistant') {
     last.streaming = false
-    if (!last.content) last.content = '已停止生成。'
+    if (!last.content) last.content = 'Generation stopped.'
   }
 }
 
@@ -145,9 +151,38 @@ function clearConversation(): void {
   sessionStorage.setItem(STORAGE_KEY, id)
 }
 
+function exportTranscript(): void {
+  const exportedAt = new Date().toISOString()
+  const body = messages.value
+    .filter((message) => message.content.trim())
+    .map((message) => `## ${message.role === 'user' ? 'User' : 'Assistant'}\n\n${message.content.trim()}`)
+    .join('\n\n')
+  const transcript = [
+    '# NextGen AI Transcript',
+    '',
+    `Conversation ID: ${conversationId.value || ensureConversationId()}`,
+    `Exported: ${exportedAt}`,
+    '',
+    body || '_No messages yet._',
+    ''
+  ].join('\n')
+
+  const blob = new Blob([transcript], { type: 'text/markdown;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `nextgen-transcript-${exportedAt.slice(0, 10)}.md`
+  link.click()
+  URL.revokeObjectURL(url)
+}
+
 async function handleSend(): Promise<void> {
   const prompt = inputText.value.trim()
   if (!prompt || isStreaming.value) return
+  if (prompt.length > MAX_PROMPT_CHARS) {
+    errorMessage.value = `Message is too long. Maximum ${MAX_PROMPT_CHARS} characters are allowed.`
+    return
+  }
 
   errorMessage.value = ''
   inputText.value = ''
@@ -159,14 +194,14 @@ async function handleSend(): Promise<void> {
   messages.value.push({
     id: createId(),
     role: 'user',
-    content: prompt,
+    content: prompt
   })
 
   messages.value.push({
     id: createId(),
     role: 'assistant',
     content: '',
-    streaming: true,
+    streaming: true
   })
   const assistantIndex = messages.value.length - 1
 
@@ -178,7 +213,7 @@ async function handleSend(): Promise<void> {
       {
         prompt,
         conversationId: ensureConversationId(),
-        messages: contextMessages,
+        messages: contextMessages
       },
       {
         onChunk: (text) => {
@@ -190,16 +225,16 @@ async function handleSend(): Promise<void> {
         onError: (err) => {
           errorMessage.value = err.message
           if (!messages.value[assistantIndex].content) {
-            messages.value[assistantIndex].content = '抱歉，回复生成失败，请稍后重试。'
+            messages.value[assistantIndex].content = 'Response generation failed. Please retry after checking the backend service.'
           }
           messages.value[assistantIndex].streaming = false
-        },
+        }
       },
-      abortController.value.signal,
+      abortController.value.signal
     )
   } catch {
     if (!messages.value[assistantIndex].content) {
-      messages.value[assistantIndex].content = '抱歉，请求失败，请检查网络或后端服务。'
+      messages.value[assistantIndex].content = 'Request failed. Check the network connection or backend service.'
     }
     messages.value[assistantIndex].streaming = false
   } finally {
@@ -377,6 +412,12 @@ async function handleSend(): Promise<void> {
 
 .chat-actions button:disabled {
   opacity: 0.45;
+}
+
+.chat-meter {
+  align-self: center;
+  color: #6b7280;
+  font-size: 0.75rem;
 }
 
 .chat-textarea {
